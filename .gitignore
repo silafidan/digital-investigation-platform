@@ -4,3 +4,14 @@ __pycache__/
 .env
 .pytest_cache/
 .vscode/
+
+# Additional environment files
+.env.*
+!.env.example
+
+# IDE files
+.idea/
+
+# Python type checking and coverage
+.mypy_cache/
+.coverage
