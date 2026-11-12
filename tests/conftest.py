@@ -9,7 +9,7 @@ from app.core.security import hash_password
 from app.database import Base
 from app.main import app
 from app.models.user import User
-from app.routers.users import get_db
+from app.dependencies import get_db
 
 
 # Testler için bellekte çalışan ayrı bir SQLite veritabanı
@@ -62,3 +62,7 @@ def test_user(client):
         session.refresh(user)
 
         yield user
+@pytest.fixture()
+def db_session(client):
+    with TestingSessionLocal() as session:
+        yield session

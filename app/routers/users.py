@@ -2,6 +2,7 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 
+
 from app.dependencies import get_db
 from app.models.user import User
 from app.schemas.user import UserCreate, UserResponse
@@ -9,10 +10,6 @@ from app.core.security import hash_password
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
-
-def get_db():
-    with Session(engine) as session:
-        yield session
 
 
 @router.get("/", response_model=list[UserResponse])

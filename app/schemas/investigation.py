@@ -1,6 +1,6 @@
 
 from datetime import datetime
-
+from typing import Literal
 from pydantic import BaseModel, ConfigDict
 
 
@@ -18,3 +18,6 @@ class InvestigationResponse(BaseModel): #API'nin kayıt oluşturduktan sonra dö
     created_at: datetime
 
     model_config = ConfigDict(from_attributes=True)
+
+class InvestigationUpdate(BaseModel):
+    status: Literal["pending", "in_progress", "completed"]

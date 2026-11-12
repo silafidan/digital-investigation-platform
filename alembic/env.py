@@ -6,6 +6,8 @@ from alembic import context
 from app.database import engine,Base
 from app.models.user import User
 from app.models.investigation import Investigation
+from app.models.evidence import Evidence
+from app.models.evidence_audit_log import EvidenceAuditLog
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
