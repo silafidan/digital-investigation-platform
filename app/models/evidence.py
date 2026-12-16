@@ -1,7 +1,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import DateTime, ForeignKey, Integer, String, BigInteger
+from sqlalchemy import DateTime, ForeignKey, Integer, String, BigInteger, Text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.database import Base
@@ -51,4 +51,24 @@ class Evidence(Base):
         DateTime,
         default=datetime.utcnow,
         nullable=False,
+    )
+
+    evidence_type: Mapped[str | None] = mapped_column(
+        String(50),
+        nullable=True,
+    )
+
+    source: Mapped[str | None] = mapped_column(
+        String(255),
+        nullable=True,
+    )
+
+    description: Mapped[str | None] = mapped_column(
+        Text,
+        nullable=True,
+    )
+
+    acquired_at: Mapped[datetime | None] = mapped_column(
+        DateTime,
+        nullable=True,
     )

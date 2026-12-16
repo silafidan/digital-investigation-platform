@@ -27,7 +27,24 @@ def test_get_users(client):
         }
     )
 
-    response = client.get("/users/")
+    login_response = client.post(
+        "/auth/login",
+        json={
+            "email": "list@example.com",
+            "password": "Test123!"
+        }
+    )
+
+    assert login_response.status_code == 200
+
+    token = login_response.json()["access_token"]
+
+    response = client.get(
+        "/users/",
+        headers={
+            "Authorization": f"Bearer {token}"
+        }
+    )
 
     assert response.status_code == 200
     assert len(response.json()) == 1

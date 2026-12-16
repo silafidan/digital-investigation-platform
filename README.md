@@ -1,99 +1,117 @@
 # Digital Investigation Platform
 
-A backend platform for managing digital investigations and digital evidence records, built with FastAPI and PostgreSQL.
+A full-stack digital investigation and evidence management platform built with **FastAPI, React, PostgreSQL, and cryptographic integrity verification**.
 
 ## Overview
 
-Digital Investigation Platform is a backend-focused project designed to establish a structured foundation for digital investigation management. The project focuses on REST API development, authentication, database integration, data persistence, and database schema management.
+Digital Investigation Platform is designed to manage digital investigations and preserve the integrity, traceability, and accountability of digital evidence throughout its lifecycle.
 
-The current implementation includes a FastAPI application, PostgreSQL integration, SQLAlchemy-based database models, and Alembic migrations. The backend is being developed incrementally with an emphasis on maintainability and reliable data handling.
+The platform provides a structured workflow for evidence acquisition, storage, custody transfers, audit logging, integrity verification, and PDF report generation.
 
-## Features
+It combines a RESTful backend with a React-based user interface and PostgreSQL persistence.
 
-- **REST API:** Backend endpoints developed with FastAPI.
-- **Authentication:** Authentication functionality integrated into the backend.
-- **Investigation Management:** Foundation for managing investigation records.
-- **Database Integration:** PostgreSQL integration for persistent data storage.
-- **ORM:** SQLAlchemy for database models and database interaction.
-- **Database Migrations:** Alembic for version-controlled schema changes.
-- **Containerized Database:** Docker Compose for running the PostgreSQL development environment.
-- **Health Check:** An endpoint for checking API availability.
+## Key Features
+
+- **Authentication and Access Control:** JWT-based authentication and protected API endpoints.
+- **Investigation Management:** Create, list, and manage investigation records.
+- **Evidence Management:** Upload, store, retrieve, and download digital evidence.
+- **Evidence Metadata:** Record evidence type, source, description, and acquisition date.
+- **SHA-256 Integrity Verification:** Generate and verify cryptographic hashes to detect changes to stored evidence.
+- **Audit Trail:** Maintain a hash-linked history of evidence-related actions.
+- **Audit Record Protection:** Database-level protections against modification and deletion of audit records.
+- **Digital Signatures:** Ed25519-signed audit checkpoints for integrity verification.
+- **Chain of Custody:** Record evidence acquisition and transfers between investigators.
+- **Integrity Verification:** Validate audit hash chains, record snapshots, and signed checkpoints.
+- **PDF Reporting:** Generate downloadable reports containing investigation, evidence, custody, audit, and integrity information.
+- **Frontend Interface:** React-based interface for interacting with the platform.
 
 ## Technology Stack
 
 | Category | Technology |
 |---|---|
-| Language | Python 3.11 |
-| Backend Framework | FastAPI |
+| Backend | Python 3.11, FastAPI |
+| Frontend | React, Vite, JavaScript |
 | Database | PostgreSQL 16 |
 | ORM | SQLAlchemy |
-| Database Migrations | Alembic |
+| Migrations | Alembic |
+| Authentication | JWT |
+| Evidence Integrity | SHA-256 |
+| Digital Signatures | Ed25519, Cryptography |
+| PDF Generation | ReportLab |
+| Object Storage | MinIO |
 | ASGI Server | Uvicorn |
 | Containerization | Docker, Docker Compose |
+| Testing | Pytest |
 | Version Control | Git, GitHub |
 
 ## System Architecture
 
-The following diagram illustrates the current backend architecture and its main components.
-
 ```mermaid
 flowchart TD
-    A[API Client] --> B[FastAPI Application]
-    B --> C[Authentication]
-    C --> D[API Endpoints]
-    D --> E[SQLAlchemy ORM]
-    E --> F[(PostgreSQL Database)]
-    G[Alembic Migrations] --> F
-    H[Docker Compose] -. manages .-> F
+    A[React Frontend] --> B[FastAPI REST API]
+    B --> C[Authentication and Authorization]
+    B --> D[Investigation Management]
+    B --> E[Evidence Management]
+    E --> F[SHA-256 Integrity Verification]
+    E --> G[Chain of Custody]
+    E --> H[Audit Trail]
+    H --> I[Hash Chain]
+    I --> J[Ed25519 Signed Checkpoints]
+    B --> K[PDF Report Service]
+    D --> L[(PostgreSQL)]
+    E --> L
+    G --> L
+    H --> L
+    E --> M[MinIO Object Storage]
 ```
 
-## Database Schema Management
+## Core Modules
 
-SQLAlchemy models define the application's database structure, while Alembic manages schema changes through versioned migrations.
+### 1. Investigation Management
+Manages investigation records and their associated evidence.
 
-The `users` table has been created and verified in the database.
+### 2. Evidence Management
+Supports evidence uploads, metadata storage, retrieval, and downloads.
 
-```mermaid
-erDiagram
-    USERS {
-        int id PK
-    }
-```
+### 3. Evidence Integrity
+Uses SHA-256 hashes to detect changes to evidence files after their reference hash has been recorded.
 
-*Note: The diagram shows only the verified primary-key field and is not a complete representation of the user model.*
+### 4. Audit Trail
+Maintains a hash-linked record of evidence-related operations. Each audit record includes a snapshot and a cryptographic hash.
 
-## Request Lifecycle
+### 5. Chain of Custody
+Records the initial acquisition and subsequent transfers of evidence between users, including timestamps and notes.
 
-The following diagram describes the general flow of a backend request.
+### 6. Signed Checkpoints
+Uses Ed25519 digital signatures to protect audit checkpoint data and support verification of audit history.
 
-```mermaid
-flowchart TD
-    A[Incoming HTTP Request] --> B[FastAPI]
-    B --> C{Authentication}
-    C -->|Valid| D[Endpoint Logic]
-    C -->|Invalid| E[Authentication Error]
-    D --> F[Database Operations]
-    F --> G[(PostgreSQL)]
-    G --> H[HTTP Response]
-    E --> H
-```
+### 7. PDF Reporting
+Generates evidence reports containing metadata, custody history, audit records, and integrity verification results.
 
 ## Project Structure
-
-The project is organized around the API application, database configuration, data models, and migration system.
 
 ```text
 digital-investigation-platform/
 ├── app/
-│   ├── main.py
+│   ├── core/
+│   ├── models/
+│   ├── routers/
+│   ├── schemas/
+│   ├── services/
+│   ├── utils/
 │   ├── database.py
-│   └── models/
-│       └── user.py
+│   └── main.py
 ├── alembic/
+│   └── versions/
+├── frontend/
+│   └── src/
+├── scripts/
+├── tests/
+├── .env.example
 ├── alembic.ini
 ├── docker-compose.yml
 ├── requirements.txt
-└── .gitignore
+└── README.md
 ```
 
 ## Getting Started
@@ -101,6 +119,7 @@ digital-investigation-platform/
 ### Prerequisites
 
 - Python 3.11
+- Node.js and npm
 - Docker Desktop
 - Git
 
@@ -108,81 +127,118 @@ digital-investigation-platform/
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-cd <YOUR_PROJECT_DIRECTORY>
+cd digital-investigation-platform
 ```
 
-### 2. Create a Virtual Environment
+### 2. Configure Environment Variables
 
-```bash
-python -m venv .venv
-```
-
-Activate the environment on Windows:
+Create a local `.env` file using `.env.example` as a reference.
 
 ```powershell
-.venv\Scripts\Activate.ps1
+Copy-Item .env.example .env
 ```
 
-### 3. Install Dependencies
+Configure the database, storage, and authentication settings before starting the application.
 
-```bash
-pip install -r requirements.txt
-```
+Do not commit `.env`, private signing keys, or local audit checkpoints.
 
-### 4. Start PostgreSQL
-
-Start Docker Desktop, then run:
+### 3. Start Infrastructure
 
 ```bash
 docker compose up -d
 ```
 
-Ensure that the database connection settings in your local environment match the PostgreSQL configuration in `docker-compose.yml`.
+### 4. Set Up the Backend
 
-### 5. Apply Database Migrations
+```powershell
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Apply database migrations:
 
 ```bash
 alembic upgrade head
 ```
 
-### 6. Start the API
+Start the backend:
 
 ```bash
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --reload
 ```
 
-The API will be available at:
+Backend API:
 
 `http://127.0.0.1:8000`
 
-Interactive API documentation is available at:
+Interactive API documentation:
 
 `http://127.0.0.1:8000/docs`
 
-## Development Status
+### 5. Set Up the Frontend
 
-**Status: In Progress**
+Open a separate terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Use the local URL printed by Vite to access the frontend.
+
+## Testing
+
+Run backend tests from the project root:
+
+```bash
+python -m pytest -v
+```
+
+Compile-check Python application files:
+
+```bash
+python -m compileall app
+```
+
+Build the frontend for production:
+
+```bash
+cd frontend
+npm run build
+```
+
+## Security and Integrity Considerations
+
+- Passwords are stored as hashes rather than plaintext.
+- Protected API endpoints require authentication.
+- Evidence integrity is checked using SHA-256.
+- Audit records are linked through cryptographic hashes.
+- Database triggers and restricted application database privileges protect audit and custody records against modification and deletion.
+- Ed25519 signatures are used to verify audit checkpoints.
+
+**Important limitations:** Integrity verification establishes whether evidence has changed relative to the reference recorded by the platform. It does not independently prove the authenticity or integrity of a file before its initial acquisition. Local checkpoint files and signing keys also require stronger external protection for production deployments. The platform does not by itself establish legal admissibility.
+
+## Development and Validation Status
 
 | Component | Status |
 |---|---|
-| FastAPI application | Implemented |
-| PostgreSQL connection | Configured |
-| SQLAlchemy integration | Implemented |
-| Alembic migration setup | Implemented |
-| Users table migration | Created and verified |
+| FastAPI backend | Implemented |
+| React frontend | Implemented |
+| PostgreSQL integration | Implemented |
 | Authentication | Implemented |
-| Investigation management | Under development |
-| Extended data model and investigation workflows | Planned |
+| Investigation management | Implemented |
+| Evidence management and metadata | Implemented |
+| SHA-256 integrity verification | Implemented |
+| Audit trail and hash chain | Implemented |
+| Database-level audit protection | Implemented |
+| Signed audit checkpoints | Implemented |
+| Chain of Custody | Implemented |
+| PDF reporting | Implemented |
+| Backend automated tests | 33 passed |
+| Frontend production build | Successful |
 
-## Project Goals
+## Project Objective
 
-The project aims to develop a maintainable backend foundation for digital investigation workflows, with an emphasis on:
-
-- RESTful API design
-- Authentication and structured data handling
-- Relational database modeling
-- Database schema versioning and migrations
-- Containerized development environments
-- Reliable persistence of investigation records
-
-The architecture will evolve as additional investigation-related models, endpoints, and workflows are implemented.
+The objective is to provide a structured and verifiable digital evidence management workflow that supports evidence integrity, traceability, and accountability during digital investigations.

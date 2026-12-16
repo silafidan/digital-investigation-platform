@@ -23,3 +23,19 @@ dist/
 
 # Logs
 *.log
+
+# Cryptographic private keys
+.secrets/
+*.pem
+*.key
+
+# Local audit checkpoints
+audit_checkpoints/
+
+# Frontend dependencies and build
+node_modules/
+frontend/dist/
+
+# Local environment
+.venv/
+venv/

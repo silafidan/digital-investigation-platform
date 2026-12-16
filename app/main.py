@@ -1,6 +1,7 @@
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from fastapi.middleware.cors import CORSMiddleware
 
 from app.routers.users import router as users_router
 from app.routers.auth import router as auth_router
@@ -9,6 +10,14 @@ from app.routers import evidences
 
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173","http://localhost:5174"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 # Dosya boyutu: 50 MiB
 MAX_FILE_SIZE = 50 * 1024 * 1024

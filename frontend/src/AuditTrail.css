@@ -1,0 +1,347 @@
+.audit-page {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    color: #f4f4f8;
+}
+
+.audit-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.audit-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #a78bfa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 10px;
+}
+
+.audit-eyebrow span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #a78bfa;
+}
+
+.audit-heading h1 {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.audit-heading p {
+    margin: 8px 0 0;
+    color: #9696a8;
+    font-size: 14px;
+}
+
+.audit-refresh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #444454;
+    border-radius: 8px;
+    background: #292936;
+    color: #eeeef5;
+    cursor: pointer;
+}
+
+.audit-refresh:hover {
+    background: #353545;
+}
+
+.audit-refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.audit-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.audit-stat-card {
+    padding: 20px;
+    border: 1px solid #343442;
+    border-radius: 12px;
+    background: #22222e;
+}
+
+.audit-stat-card span {
+    display: block;
+    color: #a1a1b2;
+    font-size: 13px;
+}
+
+.audit-stat-card strong {
+    display: block;
+    margin-top: 12px;
+    color: #ffffff;
+    font-size: 27px;
+}
+
+.audit-panel {
+    overflow: hidden;
+    border: 1px solid #343442;
+    border-radius: 12px;
+    background: #22222e;
+}
+
+.audit-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px;
+}
+
+.audit-panel-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.audit-panel-heading p {
+    margin: 6px 0 0;
+    color: #9696a8;
+    font-size: 13px;
+}
+
+.audit-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 240px;
+    padding: 10px 12px;
+    border: 1px solid #414150;
+    border-radius: 8px;
+    color: #9999aa;
+    background: #191923;
+}
+
+.audit-search input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 13px;
+}
+
+.audit-search input::placeholder {
+    color: #777788;
+}
+
+.audit-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 22px 18px;
+}
+
+.audit-filters button {
+    padding: 7px 13px;
+    border: 1px solid #414150;
+    border-radius: 7px;
+    background: transparent;
+    color: #a5a5b5;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.audit-filters button:hover {
+    color: #ffffff;
+    border-color: #8b6ce0;
+}
+
+.audit-filters button.active {
+    color: #c4b5fd;
+    border-color: #8062d6;
+    background: rgba(139, 92, 246, 0.15);
+}
+
+.audit-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.audit-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.audit-table th {
+    padding: 14px 18px;
+    border-top: 1px solid #343442;
+    border-bottom: 1px solid #343442;
+    background: #292936;
+    color: #a5a5b5;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.audit-table td {
+    padding: 16px 18px;
+    border-bottom: 1px solid #343442;
+    color: #d5d5df;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.audit-table tbody tr:hover {
+    background: #292936;
+}
+
+.audit-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.audit-table td strong {
+    display: block;
+    color: #eeeeF5;
+    font-size: 12px;
+}
+
+.audit-table td small {
+    display: block;
+    max-width: 240px;
+    margin-top: 5px;
+    overflow: hidden;
+    color: #9292a4;
+    text-overflow: ellipsis;
+    font-size: 11px;
+}
+
+.audit-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.audit-action.upload {
+    color: #8ddbb8;
+    background: rgba(54, 201, 143, 0.12);
+}
+
+.audit-action.download {
+    color: #8ecbff;
+    background: rgba(80, 160, 240, 0.12);
+}
+
+.audit-action.verify {
+    color: #b8a2ff;
+    background: rgba(139, 92, 246, 0.14);
+}
+
+.audit-action.verify_failed {
+    color: #ff999f;
+    background: rgba(228, 93, 104, 0.13);
+}
+
+.audit-message {
+    padding: 30px 22px;
+    color: #a5a5b5;
+    text-align: center;
+}
+
+.audit-error {
+    color: #ff999f;
+}
+
+@media (max-width: 900px) {
+    .audit-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .audit-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audit-search {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
+
+.verify-chain-button {
+    padding: 7px 10px;
+    border: 1px solid #8062d6;
+    border-radius: 6px;
+    background: rgba(139, 92, 246, 0.12);
+    color: #c4b5fd;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.verify-chain-button:hover {
+    background: rgba(139, 92, 246, 0.24);
+}
+
+.verify-chain-button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.chain-valid,
+.chain-invalid {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.chain-valid {
+    color: #8ddbb8;
+    background: rgba(54, 201, 143, 0.12);
+}
+
+.chain-invalid {
+    color: #ff999f;
+    background: rgba(228, 93, 104, 0.13);
+}
+
+@media (max-width: 600px) {
+    .audit-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .audit-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+
+
+    .audit-table .verify-chain-button {
+        padding: 7px 10px;
+        border: 1px solid #8062d6;
+        border-radius: 6px;
+        background: rgba(139, 92, 246, 0.12);
+        color: #c4b5fd;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+    }
+
+    .audit-table .verify-chain-button:hover {
+        background: rgba(139, 92, 246, 0.24);
+    }
+}

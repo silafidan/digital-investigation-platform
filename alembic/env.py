@@ -3,7 +3,10 @@ from logging.config import fileConfig
 
 
 from alembic import context
-from app.database import engine,Base
+import os
+from sqlalchemy import create_engine
+from sqlalchemy.engine import URL
+from app.database import Base, settings
 from app.models.user import User
 from app.models.investigation import Investigation
 from app.models.evidence import Evidence
@@ -54,17 +57,29 @@ def run_migrations_offline() -> None:
         context.run_migrations()
 
 
+
 def run_migrations_online() -> None:
-    
-    connectable = engine
+    database_url = URL.create(
+        drivername="postgresql+psycopg2",
+        username=settings.POSTGRES_USER,
+        password=settings.POSTGRES_PASSWORD,
+        host="localhost",
+        port=5432,
+        database=settings.POSTGRES_DB,
+    )
+
+    connectable = create_engine(database_url)
 
     with connectable.connect() as connection:
         context.configure(
-            connection=connection, target_metadata=target_metadata
+            connection=connection,
+            target_metadata=target_metadata
         )
 
         with context.begin_transaction():
             context.run_migrations()
+
+    connectable.dispose()
 
 
 if context.is_offline_mode():
