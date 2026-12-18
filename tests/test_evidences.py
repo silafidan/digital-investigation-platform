@@ -1,4 +1,5 @@
 import pytest
+import uuid
 from starlette.datastructures import Headers
 import app.services.evidence_service as evidence_service
 import app.routers.evidences as evidence_router
@@ -296,6 +297,73 @@ def test_upload_evidence_cleanup_on_audit_failure(
     ).first()
 
     assert evidence is None
+
+
+def test_upload_succeeds_when_checkpoint_creation_fails(
+    client,
+    test_user,
+    db_session,
+    monkeypatch,
+):
+    investigation_id = create_test_investigation(
+        db_session,
+        test_user,
+    )
+
+    storage_key = f"checkpoint-failure-{uuid.uuid4().hex}"
+
+    file_data = {
+        "file_name": "checkpoint-test.txt",
+        "storage_key": storage_key,
+        "content_type": "text/plain",
+        "file_size": 10,
+        "sha256_hash": "a" * 64,
+    }
+
+    monkeypatch.setattr(
+        evidence_router,
+        "upload_evidence_file",
+        lambda file: file_data,
+    )
+
+    deleted_files = []
+
+    monkeypatch.setattr(
+        evidence_router,
+        "delete_evidence_file",
+        lambda storage_key: deleted_files.append(storage_key),
+    )
+
+    monkeypatch.setattr(
+        evidence_router,
+        "update_audit_checkpoint",
+        lambda db, evidence_id: False,
+    )
+
+    headers = get_auth_headers(client, test_user)
+
+    response = client.post(
+        f"/evidences/upload/{investigation_id}",
+        headers=headers,
+        files={
+            "file": (
+                "checkpoint-test.txt",
+                b"test content",
+                "text/plain",
+            )
+        },
+    )
+
+    assert response.status_code == 200
+    assert response.json()["checkpoint_status"] == "failed"
+
+    evidence = db_session.query(Evidence).filter_by(
+    storage_key=storage_key
+    ).first()
+
+    assert evidence is not None
+    assert deleted_files == []
+
 
 def test_upload_evidence_cleanup_on_commit_failure(
     client,
